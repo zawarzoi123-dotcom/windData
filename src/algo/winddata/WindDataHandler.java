@@ -12,7 +12,7 @@ import java.util.*;
  */
 public class WindDataHandler {
 
-    private HashMap<LocalDate, List<Double>> windSpeedMap= new HashMap<>();
+    private final HashMap<LocalDate, List<Double>> windSpeedMap= new HashMap<>();
 	/**
 	 * Load wind data from file.
 	 * @param filePath path to file with weather data
