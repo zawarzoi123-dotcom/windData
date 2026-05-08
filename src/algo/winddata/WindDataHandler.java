@@ -54,7 +54,9 @@ public class WindDataHandler {
         NavigableMap <LocalDate,List<Double>>  dateRange=
                 windSpeedMap.subMap(dateFrom,true,dateTo,true);
         //Loopa genom varje datum
-        for (Map)
+        for (Map.Entry<LocalDate,List <Double>> entry:dateRange.entrySet(){
+            LocalDate date=entry.getKey();
+        }
 		return null;  //O(1)
 	}
 
