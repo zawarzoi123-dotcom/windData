@@ -44,9 +44,17 @@ public class WindDataHandler {
 	 * @return average wind speed for each date, sorted by date
 	 */
 	public List<String> averageWindSpeed(LocalDate dateFrom, LocalDate dateTo) {
+        List<String> result= new ArrayList<>();
+        //kontrollera felaktigt datumintervall
+    if(dateFrom.isAfter(dateTo)){
+        return result;
+    }
 
-
-		//TODO: Implement method //TreeMap
+		//hämta alla datum i intervallet
+        NavigableMap <LocalDate,List<Double>>  dateRange=
+                windSpeedMap.subMap(dateFrom,true,dateTo,true);
+        //Loopa genom varje datum
+        for (Map)
 		return null;  //O(1)
 	}
 
