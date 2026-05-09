@@ -22,6 +22,27 @@ public class WindDataHandler {
 	public void loadData(String filePath) throws IOException {
 		List<String> fileData = Files.readAllLines(Paths.get(filePath));  //O(n)
 
+            //hämta datum
+            LocalDate date=LocalDate.parse(parts[0]); //+O(log n)
+
+            //hämta vindhästighet(kolumn 5)
+            double windSpeed=Double.parseDouble(parts[4]); //+O(log n)
+
+            // skapa lista om datum saknas
+            windSpeedMap.putIfAbsent(date, new ArrayList<>()); //+O(log n)
+
+            //lägg till värdet i listan
+            windSpeedMap.get(date).add(windSpeed); //+O(log n)
+        //Total: 0(nlog n)
+
+
+        // approved-status
+            boolean speedApproved= parts[5].equals("1");
+
+            boolean dirctionApproved= parts[5].equals("1");
+
+
+        }
 
 	}
 
