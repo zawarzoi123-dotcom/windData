@@ -99,7 +99,7 @@ public class WindDataHandler {
 	}
     //test
 
-
+h
 	/**
 	 * Search for percentage of approved values (for both wind speed and wind direction) for dates.
 	 * When searching from 2000-01-01 to 2000-01-03 the result should be:
