@@ -93,6 +93,22 @@ public class WindDataHandler {
 	 * @return approved values for each date, sorted by date
 	 */
 	public List<String> approvedValues(LocalDate dateFrom, LocalDate dateTo) {
+        List<String> result = new ArrayList<>();
+
+        //felaktig intervall
+        if (dateFrom.isAfter(dateTo)) {
+            return result;
+        }
+
+        //hämta datumintervall
+        NavigableMap<LocalDate, Integer> dateRange = totalMap.subMap(dateFrom, true, dateTo, true);
+
+        //loopa genom datum
+        for (Map.Entry<LocalDate, Integer> entry : dateRange.entrySet()) {
+            LocalDate date = entry.getKey();
+            int total = entry.getValue();
+
+            int approved = approvedMap.getOrDefault(date, 0);
 
 
 		return null;  //O(1)
