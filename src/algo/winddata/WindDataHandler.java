@@ -73,7 +73,7 @@ public class WindDataHandler {
 	 */
 	public List<String> approvedValues(LocalDate dateFrom, LocalDate dateTo) {
 
-		//TODO: Implement method //Treemap
+
 		return null;  //O(1)
 	}
 
