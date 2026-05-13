@@ -151,8 +151,15 @@ h
 	 * @return highest wind speed for each date, sorted by date
 	 */
 	public List<String> highestWindSpeed(LocalDate dateFrom, LocalDate dateTo) {
+        List<String> result= new ArrayList<>();
+        //felaktigt intervall
+        if(dateFrom.isAfter(dateTo)){
+            return result;
+        }
 
-		//TODO: Implement method
+        //Hämta datumintervall
+        
+
 		return null;  //O(1)
 	}
 }
