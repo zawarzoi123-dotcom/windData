@@ -46,7 +46,7 @@ public class WindDataHandler {
 
 
         // approved-status
-            boolean speedApproved= parts[5].equals("1");
+            boolean speedApproved= parts[5].equals("G");
 
             boolean directionApproved= parts[5].equals("1");
 
