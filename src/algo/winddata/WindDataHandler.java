@@ -11,7 +11,6 @@ import java.util.*;
  */
 public class WindDataHandler {
     private final TreeMap<LocalDate, List<Double>> windSpeedMap= new TreeMap<>();
-    private final TreeMap<LocalDate, Integer> approvedMap= new TreeMap<>();
     private final TreeMap<LocalDate, Integer>  totalMap= new TreeMap<>();
 
 
