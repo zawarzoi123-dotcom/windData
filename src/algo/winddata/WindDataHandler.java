@@ -5,13 +5,15 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
+import java.util.ArrayList;
 
 /**
  * Retrieves wind data from a weather station file.
  */
 public class WindDataHandler {
     private final TreeMap<LocalDate, List<Double>> windSpeedMap= new TreeMap<>();
-    private final TreeMap<LocalDate, Integer>  totalMap= new TreeMap<>();
+    private final TreeMap<LocalDate, Integer> totalMeasurmentsMap= new TreeMap<>();
+    private final TreeMap<LocalDate, Integer> approvedMeasurementsMap= new TreeMap<>();
 
 
 
@@ -23,41 +25,39 @@ public class WindDataHandler {
 
 	public void loadData(String filePath) throws IOException {
 		List<String> fileData = Files.readAllLines(Paths.get(filePath));  //O(n)
-        for (String line:fileData){ //+O(n)
+        for (String data:fileData){ //+O(n)
 
-            // hoppa över tomma rader
-            if (line.isEmpty()) continue; //+O(1)
-            String[] parts=line.split(","); // I filen varje index är skilja sig
-            // med semi kolon men jag har använd komma.
+            String[] parts=data.split(";"); // O(1)
 
-            //hämta datum
-            LocalDate date=LocalDate.parse(parts[0]); //+O(log n)
+            LocalDate date= LocalDate.parse(parts[0]); //0(1)
+            double windSpeed=Double.parseDouble(parts[4]); //O(1)
 
-            //hämta vindhästighet(kolumn 5)
-            double windSpeed=Double.parseDouble(parts[4]); //+O(log n)
 
             // skapa lista om datum saknas
-            windSpeedMap.putIfAbsent(date, new ArrayList<>()); //+O(log n)
+            windSpeedMap.putIfAbsent(date, new ArrayList<>()); // O(log n)
 
             //lägg till värdet i listan
-            windSpeedMap.get(date).add(windSpeed); //+O(log n)
-        //Total: 0(nlog n)
+            windSpeedMap.get(date).add(windSpeed); //O(log n)+ O(1)
 
 
         // approved-status
-            boolean speedApproved= parts[5].equals("G");
+            boolean speedApproved= parts[3].equals("G"); //O(1)
+            boolean directionApproved= parts[5].equals("G"); //O(1)
 
-            boolean directionApproved= parts[5].equals("1");
 
         // total antal värden
-        totalMap.put(date,totalMap.getOrDefault(date,0)+1);
+        totalMeasurmentsMap.put(date,totalMeasurmentsMap.getOrDefault(date,0)+1); //O(log n)
+            //"Räkna hur många mätningar som finns för varje datum"
 
         //approved värden
         if (speedApproved && directionApproved){
-            approvedMap.put(date,approvedMap.getOrDefault(date,0)+1);
+            approvedMeasurementsMap.put(date,approvedMeasurementsMap.getOrDefault(date,0)+1); //O(log n)
            }
         }
 	}
+   // O(n)+O(n)*0(log n)=O(n log n)
+
+
 
 	/**
 	 * Search for average wind speed for dates. Result is sorted by date (ascending).
@@ -72,6 +72,7 @@ public class WindDataHandler {
 	 */
 	public List<String> averageWindSpeed(LocalDate dateFrom, LocalDate dateTo) {
         List<String> result= new ArrayList<>(); //O(1)
+
         //kontrollera felaktigt datumintervall
     if(dateFrom.isAfter(dateTo)){ //O(1)
         return result;
@@ -81,7 +82,7 @@ public class WindDataHandler {
         NavigableMap <LocalDate,List<Double>>  dateRange=
                 windSpeedMap.subMap(dateFrom,true,dateTo,true); //O(log n )
 
-        //Loopa genom varje datum
+        //Loop genom varje datum
         for (Map.Entry<LocalDate,List <Double>> entry:dateRange.entrySet()){ //O(K)
             LocalDate date=entry.getKey(); //O(1)
             List<Double> speeds= entry.getValue(); //O(1)
@@ -97,9 +98,8 @@ public class WindDataHandler {
         }
 		return result;  //O(1)
 	}
-    //test
+    //O(log n) + O(k) * O(m) =O (log n + k*m )
 
-h
 
 	/**
 	 * Search for percentage of approved values (for both wind speed and wind direction) for dates.
@@ -113,29 +113,34 @@ h
 	 * @return approved values for each date, sorted by date
 	 */
 	public List<String> approvedValues(LocalDate dateFrom, LocalDate dateTo) {
-        List<String> result = new ArrayList<>();
+        List<String> result = new ArrayList<>();//O(1)
 
         //felaktig intervall
-        if (dateFrom.isAfter(dateTo)) {
-            return result;
+        if (dateFrom.isAfter(dateTo)) { //O(1)
+            return result; //O(1)
         }
 
         //hämta datumintervall
-        NavigableMap<LocalDate, Integer> dateRange = totalMap.subMap(dateFrom, true, dateTo, true);
+        NavigableMap<LocalDate, Integer> dateRange = totalMeasurmentsMap.subMap
+                (dateFrom, true, dateTo, true);//O(log n)
+
 
         //loopa genom datum
-        for (Map.Entry<LocalDate, Integer> entry : dateRange.entrySet()) {
-            LocalDate date = entry.getKey();
-            int total = entry.getValue();
+        for (Map.Entry<LocalDate, Integer> entry : dateRange.entrySet()) { //O(K)
+            LocalDate date = entry.getKey(); //O(1)
+            int total = entry.getValue(); //O(1)
 
-            int approved = approvedMap.getOrDefault(date, 0);
+            int approved = approvedMeasurementsMap.getOrDefault(date, 0); //O(log n)
 
-            double procent = (approved * 100.0) / total;
+            double procent = (approved * 100.0) / total; //O(1)
 
-            result.add(date + ":" + String.format("%.2f", procent) + "%approved values");
+            result.add(date + ":" + String.format("%.2f", procent) + "%approved values"); //O(1)
         }
         return result;  //O(1)
     }
+
+    //O(log n)+ O(k)·O(log n) = O(k·log n)
+
 
 
 
@@ -151,15 +156,32 @@ h
 	 * @return highest wind speed for each date, sorted by date
 	 */
 	public List<String> highestWindSpeed(LocalDate dateFrom, LocalDate dateTo) {
-        List<String> result= new ArrayList<>();
+        List<String> result= new ArrayList<>(); //O(1)
         //felaktigt intervall
-        if(dateFrom.isAfter(dateTo)){
-            return result;
+        if(dateFrom.isAfter(dateTo)){ //O(1)
+            return result; //O(1)
         }
 
         //Hämta datumintervall
-        
+        NavigableMap<LocalDate,List<Double>> dateRange=
+                windSpeedMap.subMap(dateFrom,true,dateTo,true); //O(log n)
 
-		return null;  //O(1)
+        //loopa genom varje datum
+        for(Map.Entry<LocalDate,List<Double>> entry: dateRange.entrySet()){ //O(K)
+            LocalDate date= entry.getKey(); //O(1)
+            List <Double>speeds=entry.getValue(); //O(1)
+            double maxSpeed=0; //O(1)
+
+            //Hitta högsta hastighet
+            for(double speed:speeds) { //O(m)
+                if (speed > maxSpeed) { //O(1)
+                    maxSpeed = speed; //O(1)
+                }
+            }
+           result.add(date+ ":" + String.format("%.1f",maxSpeed)+ "m/s"); //O(1)
+        }
+
+		return result;  //O(1)
 	}
 }
+// O(log n) + O(k)·O(m) = O(log n + k·m)
