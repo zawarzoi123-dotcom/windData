@@ -28,7 +28,8 @@ public class WindDataHandler {
 
             // hoppa över tomma rader
             if (line.isEmpty()) continue; //+O(1)
-            String[] parts=line.split(","); //O(m)
+            String[] parts=line.split(","); // I filen varje index är skilja sig
+            // med semi kolon men jag har använd komma.
 
             //hämta datum
             LocalDate date=LocalDate.parse(parts[0]); //+O(log n)
